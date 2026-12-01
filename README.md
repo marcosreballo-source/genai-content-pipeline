@@ -37,7 +37,7 @@ flowchart LR
 
 | Camada | Pasta | Papel |
 |---|---|---|
-| **AcademicOS** | `.agents/` | Agentes do Antigravity: 43 skills (produtores, revisores, workflows), 5 regras globais e as tools Python de verificação |
+| **AcademicOS** | `.agents/` | Agentes do Antigravity: 39 skills (produtores, revisores, workflows), 5 regras globais e as tools Python de verificação |
 | **Studio** | `studio/` | Motor de produção compartilhado: Material Factory (`mf-`), Source Library (`sl-`), Review Engine (`rep-`) e o piloto automático `studio-next` |
 
 ## Decisões de design
