@@ -6,3 +6,7 @@ __pycache__/
 _academicos_memory/
 jobs/
 _snapshots/
+evals/runs/**/*.pptx
+evals/runs/**/*.pdf
+evals/runs/**/*.png
+evals/runs/**/*.py

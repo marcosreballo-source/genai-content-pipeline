@@ -241,11 +241,24 @@ def cmd_inspect(a):
     return 0
 
 
+def _usable_latexmk():
+    """Retorna o executável latexmk apenas se responder a --version (evita stub do MiKTeX sem Perl)."""
+    exe = find_exe(["latexmk"])
+    if not exe:
+        return None
+    try:
+        r = subprocess.run([exe, "--version"], capture_output=True, text=True,
+                           encoding="utf-8", errors="replace", timeout=15)
+        return exe if r.returncode == 0 else None
+    except (OSError, subprocess.SubprocessError):
+        return None
+
+
 def compile_tex(src_dir, main, engine, timeout=600):
     """Compila com latexmk (ou sequência manual). Retorna (ok, pdf, log_text)."""
     src_dir = Path(src_dir)
     main = Path(main)
-    latexmk = find_exe(["latexmk"])
+    latexmk = _usable_latexmk()
     flag = {"pdflatex": "-pdf", "xelatex": "-xelatex", "lualatex": "-lualatex"}.get(engine, "-pdf")
     common = ["-interaction=nonstopmode", "-file-line-error", "-halt-on-error"]
     if latexmk:
@@ -257,8 +270,8 @@ def compile_tex(src_dir, main, engine, timeout=600):
             return False, None, f"motor {engine} não encontrado"
         r = None
         for i in range(3):
-            r = subprocess.run([eng, *common, main.name], cwd=src_dir / main.parent, capture_output=True, errors="replace",
-                               text=True, timeout=timeout)
+            r = subprocess.run([eng, *common, main.name], cwd=src_dir / main.parent, capture_output=True,
+                               encoding="utf-8", errors="replace", text=True, timeout=timeout)
             if i == 0 and (src_dir / main.parent / (main.stem + ".aux")).exists():
                 aux = (src_dir / main.parent / (main.stem + ".aux")).read_text(errors="replace")
                 if "\\bibdata" in aux and find_exe(["bibtex"]):

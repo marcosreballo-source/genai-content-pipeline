@@ -14,9 +14,12 @@ from pathlib import Path
 warnings.filterwarnings("ignore", message=".*ARC4.*")
 
 SRC = Path(__file__).resolve().parents[2]          # .../studio
+sys.path.insert(0, str(SRC / "scripts"))
+from studio_common import SOFFICE_PATHS, find_exe  # noqa: E402
+
 FAST = "--fast" in sys.argv
-HAS_TEX = shutil.which("pdflatex") is not None
-HAS_SOFFICE = shutil.which("soffice") is not None or shutil.which("libreoffice") is not None
+HAS_TEX = find_exe(["pdflatex"]) is not None
+HAS_SOFFICE = find_exe(["soffice", "libreoffice"], SOFFICE_PATHS) is not None
 
 
 def env():

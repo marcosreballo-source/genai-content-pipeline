@@ -4,7 +4,7 @@ slides:
   title: "Decisão necessária hoje"
   message: "Aprovar a extensão de 2 meses da fase de validação em campo."
   items: ["Orçamento: R$ 48 mil", "Novo marco: relatório final em fev/27"]
-  contact: "marcos.reballo@exemplo.org"
+  contact: "contato@exemplo.org"
 - id: SL-20
   archetype: bullets
   title: "O que muda no plano se a extensão for aprovada"
@@ -21,4 +21,4 @@ slides:
     - "Relatório interno Q3/2026 do projeto, seção 4."
 - id: SL-22
   archetype: qa
-  contact: "marcos.reballo@exemplo.org"
+  contact: "contato@exemplo.org"

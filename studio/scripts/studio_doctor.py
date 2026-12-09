@@ -64,10 +64,23 @@ def main():
     print("\nProgramas:")
     for key, names, ess, why in EXES:
         p = find_exe(names, SOFFICE_PATHS if key == "soffice" else ())
-        res["exes"][key] = p
-        print(f"  {'OK ' if p else 'FALTA'} {key:10s} {'(essencial)' if ess else '(opcional) '} {why}" +
-              (f"  -> {p}" if p else ""))
-        if not p:
+        usable = bool(p)
+        note = ""
+        if p and key == "latexmk":
+            try:
+                chk = subprocess.run([p, "--version"], capture_output=True, text=True,
+                                     encoding="utf-8", errors="replace", timeout=15)
+                if chk.returncode != 0:
+                    usable = False
+                    note = " (encontrado, mas falhou em --version; ex.: falta Perl — fallback automático para pdflatex)"
+            except (OSError, subprocess.SubprocessError):
+                usable = False
+                note = " (encontrado, mas não executável; fallback automático para pdflatex)"
+        res["exes"][key] = p if usable else None
+        status = "OK   " if usable else ("AVISO" if p else "FALTA")
+        print(f"  {status} {key:10s} {'(essencial)' if ess else '(opcional) '} {why}" +
+              (f"  -> {p}{note}" if p else ""))
+        if not usable:
             res["missing"].append(INSTALL.get(key, {}).get(OS, f"instale {key}"))
             essential_missing |= ess
     kp = find_exe(["kpsewhich"])
