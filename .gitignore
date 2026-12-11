@@ -8,7 +8,8 @@ jobs/
 _snapshots/
 evals/runs/**/A/
 evals/runs/**/B/
-evals/runs/**/results.json
+evals/runs/**/runs_a_plus/
+evals/runs/**/results*.json
 evals/runs/**/*.pptx
 evals/runs/**/*.pdf
 evals/runs/**/*.png

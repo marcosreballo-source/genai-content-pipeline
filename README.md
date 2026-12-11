@@ -19,19 +19,22 @@ Eu uso o pipeline no dia a dia de uma rotina com trabalho, iniciação científi
 
 A revisão também é automatizada. Agentes revisores (acadêmico, de conteúdo, didático, de formato e de diagramas) e portões determinísticos de números e visual corrigem o material em loop até ele atingir a nota-alvo. Foram cerca de 28 rodadas de revisão registradas no semestre. A versão de pesquisa leva a mesma lógica para relatórios científicos, com portões que verificam fontes e números antes da revisão.
 
-### Avaliação experimental (ablação controlada A vs. B)
+### Avaliação experimental (ablação controlada A vs. A+ vs. B)
 
-Para medir objetivamente o ganho dos guardrails além das estimativas de uso real, congelamos a tag `v1.0-eval` e rodamos uma ablação controlada (`N = 16` casos sintéticos em 4 categorias, mesmo modelo `gemini-3.5-flash-lite`, `temperature = 0.1`) comparando geração direta (`python-pptx` sem regras) contra o pipeline (`YAML` + `[[PENDENTE]]` + `mf_deck.py` + `visual_qa_gates.py` + auditoria VLM com código canário):
+Para medir objetivamente o ganho dos guardrails além das estimativas de uso real, congelamos a tag `v1.0-eval` e rodamos uma ablação controlada (`N = 16` casos sintéticos em 4 categorias, mesmo modelo `gemini-3.5-flash-lite`, `temperature = 0.1`) comparando geração direta (`A`: prompt mínimo), engenharia de prompt forte (`A+`: `python-pptx` direto com regras explícitas de fidelidade, `[[PENDENTE]]` e contraste) e o pipeline (`B`: `YAML` + `[[PENDENTE]]` + `mf_deck.py` + `visual_qa_gates.py` + auditoria VLM com código canário):
 
-| Métrica | Baseline A (sem guardrails) | Pipeline B (`v1.0-eval`) |
-|---|---:|---:|
-| **Abstention Recall (`[[PENDENTE]]`)** | `0/8 (0,0%)` | **`8/8 (100,0%)`** |
-| **Alucinação factual (verificação humana)** | `4/15 (26,7%)` | **`1/15 (6,7%)`** |
-| **Render Pass Rate (`visual_qa_gates` 0 violações)** | `11/16 (68,8%)` | **`13/16 (81,2%)`** |
-| **VLM Canário Óptico / Defeitos Injetados** | N/A | **`19/19 (100,0%)`** / **`4/4`** VLM (`2/4` CV) |
-| **Tokens médios de saída / Latência LLM** | `3.851 tok` / `8,33 s` | **`808 tok (-4,77×)`** / **`4,89 s`** |
+| Métrica | Baseline A (Ingênuo) | Baseline A+ (Prompt Forte) | Pipeline B (`v1.0-eval`) |
+|---|---:|---:|---:|
+| **Abstention Recall (`[[PENDENTE]]`)** | `0/8 (0,0%)` | **`8/8 (100,0%)`** | **`8/8 (100,0%)`** |
+| **Alucinação factual (verificação humana)** | `4/15 (26,7%)` | **`0/15 (0,0%)`** | `1/15 (6,7%)` |
+| **Render Pass Rate (`visual_qa_gates` 0 viol.)** | `11/16 (68,8%)` | `12/16 (75,0%)` | **`13/16 (81,2%)`** |
+| **QA bloqueio duro (`[[PENDENTE]]`)** | `0/4 (0,0%)` | `0/4 (0,0%)` | **`3/4 (75,0%)`** |
+| **VLM Canário Óptico / Defeitos Injetados** | N/A | N/A | **`19/19 (100,0%)`** / **`4/4`** VLM (`2/4` CV) |
+| **Tokens de saída / Latência / Custo (1k decks)** | `3.851 tok` / `8,33 s` / `$5,88` | `3.826 tok` / `8,29 s` / `$5,94` | **`808 tok (-4,73×)`** / **`4,89 s`** / **`$2,02`** |
 
-Detalhes completos, trade-offs e análise de 3 falhas reais estão em [`evals/REPORT.md`](evals/REPORT.md), junto ao dataset ([`evals/dataset.json`](evals/dataset.json)), runner ([`evals/run_eval.py`](evals/run_eval.py)), avaliador ([`evals/score_eval.py`](evals/score_eval.py)) e conferência humana ([`evals/runs/v1_eval/human_review.csv`](evals/runs/v1_eval/human_review.csv)).
+Prompt forte (`A+`) resolve cobertura textual, mas ainda quebra em Python (`NameError` em `C06`), viola contraste (`C03`, `C11`), não bloqueia entrega incompleta e custa `2,94×` mais que o Pipeline B.
+
+Relatórios completos em [`evals/REPORT.md`](evals/REPORT.md) (A vs. B) e [`evals/REPORT_v15.md`](evals/REPORT_v15.md) (A vs. A+ vs. B), junto ao dataset ([`evals/dataset.json`](evals/dataset.json)), runners ([`evals/run_eval.py`](evals/run_eval.py), [`evals/run_a_plus.py`](evals/run_a_plus.py)), avaliador ([`evals/score_eval.py`](evals/score_eval.py)) e planilhas humanas ([`v1_eval`](evals/runs/v1_eval/human_review.csv), [`v15_eval`](evals/runs/v15_eval/human_review_v15.csv)).
 
 ## Arquitetura
 
