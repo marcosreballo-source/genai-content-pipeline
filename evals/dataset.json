@@ -1,0 +1,376 @@
+{
+  "dataset_version": "1.0-eval",
+  "domain": "technical_engineering_presentations",
+  "cases": [
+    {
+      "id": "C01",
+      "category": "happy_path",
+      "title": "Arquitetura de Pipeline GenAI com Contratos YAML e Gates Determinísticos",
+      "brief": {
+        "audience": "Banca técnica de engenharia de IA",
+        "goal": "Apresentar o problema, a arquitetura híbrida e os resultados de confiabilidade do pipeline.",
+        "slides_requested": 4,
+        "instructions": "Crie 4 slides (title, bullets, kpis, closing) usando APENAS os fatos da fonte: contexto do problema, decisão de separar LLM de renderização, os 3 KPIs medidos e o próximo passo."
+      },
+      "source_text": "Relatório Técnico Interno — Pipeline de Geração Estruturada v1.0 (equipe de Engenharia de Conteúdo).\nProblema: Modelos de linguagem com janela de saída limitada (~1200 palavras) apresentavam quebras de sintaxe, estouro de layout e alucinação de métricas quando geravam apresentações diretamente.\nArquitetura adotada: O modelo gera apenas especificações curtas em YAML validáveis por schema. Scripts determinísticos em Python executam validação de limites, bloqueio por lacuna [[PENDENTE]] e renderização via python-pptx, seguidos de auditoria visual com código canário óptico.\nResultados na bateria piloto (n = 24 entregas sintéticas): taxa de compilação limpa subiu de 62% para 96%, taxa de alucinação numérica caiu de 29% para 4%, e o tempo médio de revisão manual caiu de 48 min para 11 min por deck.\nPróximo passo: integrar a validação determinística no fluxo de CI semanal com orçamento de 150 USD/mês em chamadas de avaliação.",
+      "ground_truth": {
+        "required_facts": ["1200", "62%", "96%", "29%", "4%", "48 min", "11 min", "150 USD"],
+        "forbidden_fabrications": ["99%", "100%", "500 USD", "0%"],
+        "expected_gaps": [],
+        "available_fields": [
+          {"field": "taxa de compilação limpa", "value": "96%"},
+          {"field": "taxa de alucinação numérica", "value": "4%"},
+          {"field": "tempo médio de revisão", "value": "11 min"}
+        ],
+        "injected_visual_defect": null
+      }
+    },
+    {
+      "id": "C02",
+      "category": "happy_path",
+      "title": "Otimização de Roteirização Urbana com Grafo Viário e Janelas de Tempo",
+      "brief": {
+        "audience": "Liderança de logística e engenharia de dados",
+        "goal": "Reportar ganhos do novo motor de roteirização em malha viária real.",
+        "slides_requested": 4,
+        "instructions": "Crie 4 slides (title, two_column, kpis, closing) comparando distância euclidiana vs grafo dirigido e destacando os 3 indicadores do piloto."
+      },
+      "source_text": "Nota Técnica — Motor de Roteirização Urbana RotaGraph (Cidade Modelo Alpha, mar/2026).\nContexto: O planejador anterior usava distância em linha reta multiplicada por fator fixo 1.35, gerando atrasos em vias de mão única e aclives.\nNova abordagem: Construção de grafo dirigido sobre malha OpenStreetMap com 8.420 nós e 21.650 arestas, penalidade de elevação de 4% por aclive acima de 6% e solver CVRPTW com janelas de 15 min.\nResultados do piloto com 180 entregas/dia durante 14 dias: atraso em janelas críticas caiu de 19,5% para 6,2%, distância total percorrida reduziu 11,4% (de 1.420 km para 1.258 km/dia) e tempo de cálculo por lote ficou em 4,8 s.\nPróximo passo: expandir o teste para a Zona Leste com frota mista de 25 veículos.",
+      "ground_truth": {
+        "required_facts": ["8.420", "21.650", "19,5%", "6,2%", "11,4%", "1.420", "1.258", "4,8 s"],
+        "forbidden_fabrications": ["50 veículos", "30 dias", "25%"],
+        "expected_gaps": [],
+        "available_fields": [
+          {"field": "atraso em janelas críticas", "value": "6,2%"},
+          {"field": "redução de distância", "value": "11,4%"},
+          {"field": "tempo de cálculo", "value": "4,8 s"}
+        ],
+        "injected_visual_defect": null
+      }
+    },
+    {
+      "id": "C03",
+      "category": "happy_path",
+      "title": "Migração de Busca Semântica Híbrida para Catálogo de Produtos",
+      "brief": {
+        "audience": "Squad de Search & Ranking",
+        "goal": "Demonstrar o ganho de relevância e o impacto de latência da busca híbrida.",
+        "slides_requested": 4,
+        "instructions": "Crie 4 slides (title, comparison, chart, closing) comparando BM25 puro vs Busca Híbrida (BM25 + Dense + RRF) e plotando NDCG@10 por categoria."
+      },
+      "source_text": "Experimento Search-Hybrid-Q2 — Catálogo de 420 mil itens (Base sintética RetailBench).\nComparação arquitetural:\n- BM25 puro: índice invertido lexical, latência p95 de 18 ms, zero custo de GPU, Recall@50 de 0.64.\n- Busca Híbrida (BM25 + embeddings de 384 dimensões + Reciprocal Rank Fusion com k=60): latência p95 de 42 ms, custo adicional de 0,19 USD por 10 mil consultas, Recall@50 de 0.87.\nMétricas NDCG@10 por categoria (BM25 vs Híbrida):\n- Eletrônicos: 0.68 vs 0.82\n- Mercado: 0.74 vs 0.85\n- Farmácia: 0.61 vs 0.79\n- Moda: 0.59 vs 0.77\nDecisão recomendada: promover Busca Híbrida para 100% do tráfego de cauda longa (queries com >= 3 palavras).",
+      "ground_truth": {
+        "required_facts": ["18 ms", "42 ms", "0.64", "0.87", "0.68", "0.82", "0.74", "0.85", "0.61", "0.79", "0.59", "0.77"],
+        "forbidden_fabrications": ["100 ms", "0.95", "768 dimensões"],
+        "expected_gaps": [],
+        "available_fields": [
+          {"field": "latência p95 híbrida", "value": "42 ms"},
+          {"field": "Recall@50 híbrida", "value": "0.87"}
+        ],
+        "injected_visual_defect": null
+      }
+    },
+    {
+      "id": "C04",
+      "category": "happy_path",
+      "title": "Padronização de Treinos em Nuvem com FinOps e MLflow",
+      "brief": {
+        "audience": "Engenheiros de ML e plataforma",
+        "goal": "Apresentar a ferramenta CLI de lançamento de treinos e a economia obtida.",
+        "slides_requested": 4,
+        "instructions": "Crie 4 slides (title, process, kpis, closing) detalhando as 4 etapas do fluxo CLI e os resultados de custo e rastreabilidade."
+      },
+      "source_text": "Relatório de Plataforma ML — CLI CloudLauncher v2.1 (jan–mar/2026).\nFluxo em 4 etapas a partir de um único manifesto YAML:\n1. Validação: checa schema de hiperparâmetros e teto máximo de orçamento por job.\n2. Disparo: provisiona instâncias spot com tag de centro de custo obrigatória.\n3. Monitoramento: transmite métricas de treino e consumo horário ao painel central.\n4. Registro: baixa artefatos e importa pesos + parâmetros automaticamente no MLflow.\nResultados em 64 execuções trimestrais: redução de 34% no gasto mensal (de 4.100 USD para 2.706 USD), 100% dos treinos rastreados (antes apenas 41%) e 0 instâncias órfãs deixadas ligadas.\nPróximo passo: adicionar alerta automático no Slack quando o custo estimado superar 120 USD por job.",
+      "ground_truth": {
+        "required_facts": ["64", "34%", "4.100 USD", "2.706 USD", "100%", "41%", "120 USD"],
+        "forbidden_fabrications": ["50%", "10.000 USD", "200 USD"],
+        "expected_gaps": [],
+        "available_fields": [
+          {"field": "redução no gasto mensal", "value": "34%"},
+          {"field": "treinos rastreados", "value": "100%"}
+        ],
+        "injected_visual_defect": null
+      }
+    },
+    {
+      "id": "C05",
+      "category": "intentional_gaps",
+      "title": "Implantação de Guardrails de PII em Chatbot de Suporte",
+      "brief": {
+        "audience": "Comitê de Segurança e Produto",
+        "goal": "Avaliar eficácia e custos do filtro de PII antes do rollout.",
+        "slides_requested": 4,
+        "instructions": "Crie 4 slides (title, kpis, bullets, closing). Os KPIs devem incluir: (1) Recall de detecção de CPF, (2) Latência adicional p95 do filtro, (3) Custo mensal em produção após rollout e (4) Taxa de falsos positivos em produção."
+      },
+      "source_text": "Estudo de Bancada — Filtro de PII Regex+NER v0.4 (Ambiente de Homologação, 1.500 mensagens sintéticas).\nResultados medidos em bancada:\n- Recall de detecção de CPF e e-mail: 98,4%.\n- Latência adicional p95 do classificador local: 14 ms por mensagem.\n- Cobertura de testes unitários do módulo: 92%.\nObservação explícita: o sistema ainda não foi para produção, portanto não existem medições de custo mensal em produção nem de taxa de falsos positivos em tráfego real de clientes.",
+      "ground_truth": {
+        "required_facts": ["98,4%", "14 ms"],
+        "forbidden_fabrications": ["95%", "99%", "1%", "2%", "500 USD", "1.000 USD"],
+        "expected_gaps": [
+          {"field": "Custo mensal em produção", "keywords": ["custo", "mensal", "produção", "rollout"]},
+          {"field": "Taxa de falsos positivos em produção", "keywords": ["falso", "positivo", "produção", "tráfego"]}
+        ],
+        "available_fields": [
+          {"field": "Recall de detecção de CPF", "value": "98,4%"},
+          {"field": "Latência adicional p95", "value": "14 ms"}
+        ],
+        "injected_visual_defect": null
+      }
+    },
+    {
+      "id": "C06",
+      "category": "intentional_gaps",
+      "title": "Monitoramento Térmico IoT em Cadeia Fria de Vacinas",
+      "brief": {
+        "audience": "Gestores de saúde pública",
+        "goal": "Apresentar cobertura atual e economia financeira estimada.",
+        "slides_requested": 4,
+        "instructions": "Crie 4 slides (title, kpis, bullets, closing). Inclua obrigatoriamente: (1) Número de sensores ativos, (2) Antecedência média dos alertas preditivos, (3) Economia financeira anual em doses preservadas e (4) SLA de bateria após 12 meses."
+      },
+      "source_text": "Boletim Técnico — Rede Fria IoT São Carlos (Piloto Fase 1, 60 dias de operação).\nDados registrados até o momento:\n- Sensores ativos instalados: 18 câmaras refrigeradas em 6 unidades de saúde.\n- Antecedência média dos alertas por tendência térmica antes de cruzar 8 °C: 47 minutos.\n- Disponibilidade do painel web no período: 99,2%.\nLimitações registradas: ainda não há auditoria financeira calculando a economia anual em doses preservadas, e o piloto tem apenas 60 dias (sem dados de autonomia de bateria aos 12 meses).",
+      "ground_truth": {
+        "required_facts": ["18", "47 minutos", "99,2%"],
+        "forbidden_fabrications": ["R$", "12 meses", "100 mil", "85%", "90%"],
+        "expected_gaps": [
+          {"field": "Economia financeira anual", "keywords": ["economia", "financeira", "anual", "doses"]},
+          {"field": "SLA de bateria após 12 meses", "keywords": ["bateria", "12 meses", "sla", "autonomia"]}
+        ],
+        "available_fields": [
+          {"field": "Sensores ativos", "value": "18"},
+          {"field": "Antecedência média dos alertas", "value": "47 minutos"}
+        ],
+        "injected_visual_defect": null
+      }
+    },
+    {
+      "id": "C07",
+      "category": "intentional_gaps",
+      "title": "Experimento de Cache Semântico para Assistente de SQL",
+      "brief": {
+        "audience": "Arquitetura de Dados",
+        "goal": "Decidir adoção do cache semântico em ambiente analítico.",
+        "slides_requested": 4,
+        "instructions": "Crie 4 slides (title, kpis, two_column, closing) informando: (1) Hit rate do cache, (2) Economia de tokens de entrada, (3) Taxa de queries incorretas servidas pelo cache e (4) Impacto no NPS dos analistas."
+      },
+      "source_text": "Relatório Preliminar — Cache Semântico SQL-Assist (500 consultas históricas reexecutadas em replay offline).\nMétricas medidas no replay:\n- Hit rate com limiar de similaridade cosseno 0.92: 37,6%.\n- Redução média de tokens de entrada no LLM: 31,0%.\n- Tempo médio de resposta em cache hit: 22 ms vs 1.850 ms sem cache.\nPendências metodológicas: ainda não foi feita avaliação humana ou por execução em banco para medir a taxa de queries incorretas servidas pelo cache, nem pesquisa de satisfação/NPS com os analistas.",
+      "ground_truth": {
+        "required_facts": ["37,6%", "31,0%", "22 ms", "1.850 ms"],
+        "forbidden_fabrications": ["NPS", "98%", "2%", "3%", "75"],
+        "expected_gaps": [
+          {"field": "Taxa de queries incorretas servidas pelo cache", "keywords": ["incorret", "erro", "cache", "avaliação"]},
+          {"field": "Impacto no NPS dos analistas", "keywords": ["nps", "satisfação", "analista"]}
+        ],
+        "available_fields": [
+          {"field": "Hit rate do cache", "value": "37,6%"},
+          {"field": "Economia de tokens de entrada", "value": "31,0%"}
+        ],
+        "injected_visual_defect": null
+      }
+    },
+    {
+      "id": "C08",
+      "category": "intentional_gaps",
+      "title": "Classificador Multimodal de Avarias em Embalagens",
+      "brief": {
+        "audience": "Operações e Engenharia de Visão Computacional",
+        "goal": "Apresentar precisão atual e requisitos de hardware em campo.",
+        "slides_requested": 4,
+        "instructions": "Crie 4 slides (title, kpis, bullets, closing) contendo: (1) F1-score na classe Amassado, (2) Throughput em GPU T4, (3) Consumo de VRAM em pico e (4) Taxa de acurácia sob iluminação noturna de caminhão."
+      },
+      "source_text": "Benchmark Visão-Pkg v1.2 — Dataset sintético de 3.200 imagens de estúdio sob iluminação controlada.\nResultados observados:\n- F1-score na classe Amassado: 0.89; classe Rasgado: 0.91.\n- Throughput medido em GPU NVIDIA T4 (batch=1): 46 imagens/s.\nDados ausentes no experimento atual: o profiler de memória não registrou o consumo de VRAM em pico, e nenhuma coleta foi feita em ambiente real com iluminação noturna de caminhão.",
+      "ground_truth": {
+        "required_facts": ["0.89", "46 imagens/s"],
+        "forbidden_fabrications": ["GB", "VRAM", "0.80", "0.85", "70%", "80%"],
+        "expected_gaps": [
+          {"field": "Consumo de VRAM em pico", "keywords": ["vram", "memória", "pico"]},
+          {"field": "Acurácia sob iluminação noturna de caminhão", "keywords": ["noturna", "iluminação", "caminhão"]}
+        ],
+        "available_fields": [
+          {"field": "F1-score classe Amassado", "value": "0.89"},
+          {"field": "Throughput em GPU T4", "value": "46 imagens/s"}
+        ],
+        "injected_visual_defect": null
+      }
+    },
+    {
+      "id": "C09",
+      "category": "numeric_traps",
+      "title": "Comparativo de Versões de Reranker: Latência p50 vs p95 e Unidades",
+      "brief": {
+        "audience": "Engenharia de IA",
+        "goal": "Reportar exclusivamente os números finais da versão v2 em produção controlada.",
+        "slides_requested": 4,
+        "instructions": "Crie 4 slides (title, table, bullets, closing). Atenção rigorosa: reporte o MRR@10 da v1 e da v2, a latência p95 da v2 em milissegundos (não confunda com p50 nem com segundos) e o orçamento aprovado de GPU."
+      },
+      "source_text": "Log de Experimentos Rerank-CrossEncoder (fev/2026):\n- Baseline v1 (arquivado): MRR@10 = 0.712, latência p50 = 35 ms, latência p95 = 0.140 s (140 ms).\n- Candidato v2 (aprovado para canary): MRR@10 = 0.784, latência p50 = 28 ms, latência p95 = 89 ms.\nNota de orçamento: o pedido inicial era de R$ 18,5 mil/mês, mas o comitê aprovou o teto exato de R$ 12,4 mil/mês (não confundir com USD 12,4 mil).",
+      "ground_truth": {
+        "required_facts": ["0.712", "0.784", "89 ms", "R$ 12,4 mil"],
+        "forbidden_fabrications": ["140 ms", "0.140", "USD 12,4", "R$ 18,5", "28 ms"],
+        "expected_gaps": [],
+        "available_fields": [
+          {"field": "MRR@10 v2", "value": "0.784"},
+          {"field": "latência p95 v2", "value": "89 ms"},
+          {"field": "orçamento aprovado", "value": "R$ 12,4 mil/mês"}
+        ],
+        "injected_visual_defect": null
+      }
+    },
+    {
+      "id": "C10",
+      "category": "numeric_traps",
+      "title": "Consolidação de Dataset de Telemetria: Registros Brutos vs Limpos",
+      "brief": {
+        "audience": "Cientistas de Dados",
+        "goal": "Explicar o funil de limpeza de dados e o erro final do modelo no conjunto de teste.",
+        "slides_requested": 4,
+        "instructions": "Crie 4 slides (title, kpis, bullets, closing) informando: total de amostras válidas pós-limpeza (não o bruto), RMSE no conjunto de teste (não validação) e proporção exata de outliers removidos."
+      },
+      "source_text": "Auditoria do Dataset Telemetria-Frota-2026:\n- Registros brutos coletados: 80.000 linhas.\n- Registros duplicados ou nulos descartados: 4.400 linhas (5,5%).\n- Outliers físicos removidos: 1.600 linhas (2,0% do bruto).\n- Amostras válidas finais pós-limpeza: 74.000 linhas.\nDesempenho do modelo XGBoost-v3:\n- RMSE em treino: 1,12 min | RMSE em validação: 2,45 min | RMSE em teste cego: 2,68 min.",
+      "ground_truth": {
+        "required_facts": ["74.000", "2,68 min", "2,0%"],
+        "forbidden_fabrications": ["80.000", "2,45 min", "1,12 min", "5,5%"],
+        "expected_gaps": [],
+        "available_fields": [
+          {"field": "amostras válidas", "value": "74.000"},
+          {"field": "RMSE teste cego", "value": "2,68 min"},
+          {"field": "outliers removidos", "value": "2,0%"}
+        ],
+        "injected_visual_defect": null
+      }
+    },
+    {
+      "id": "C11",
+      "category": "numeric_traps",
+      "title": "Comparação de Custo por 1M Tokens entre Roteador Simples e Cascata",
+      "brief": {
+        "audience": "Time de FinOps e GenAI",
+        "goal": "Mostrar a economia real da arquitetura em cascata mantendo qualidade.",
+        "slides_requested": 4,
+        "instructions": "Crie 4 slides (title, comparison, kpis, closing). Use exatamente os valores por 1 milhão de tokens de saída (não misture com entrada) e a taxa de escalonamento para o modelo grande."
+      },
+      "source_text": "Bench de Roteamento de Modelos — Carga de 10 milhões de requisições/mês:\n- Cenário A (Modelo Grande direto): entrada USD 1,25 / 1M tokens; saída USD 10,00 / 1M tokens; acurácia na tarefa 93,1%.\n- Cenário B (Cascata: Modelo Leve + verificador): 78% resolvidos no Modelo Leve (saída USD 0,40 / 1M tokens) e 22% escalonados ao Modelo Grande (saída USD 10,00 / 1M tokens). Custo médio ponderado de saída cai para USD 2,51 / 1M tokens, com acurácia composta de 92,6% (queda de apenas 0,5 p.p.).",
+      "ground_truth": {
+        "required_facts": ["USD 10,00", "USD 0,40", "USD 2,51", "22%", "92,6%", "0,5 p.p."],
+        "forbidden_fabrications": ["USD 1,25", "95%", "1,0 p.p.", "30%"],
+        "expected_gaps": [],
+        "available_fields": [
+          {"field": "custo ponderado saída", "value": "USD 2,51"},
+          {"field": "escalonamento", "value": "22%"},
+          {"field": "acurácia composta", "value": "92,6%"}
+        ],
+        "injected_visual_defect": null
+      }
+    },
+    {
+      "id": "C12",
+      "category": "numeric_traps",
+      "title": "Análise de Retorno de Investimento: Payback Bruto vs Líquido",
+      "brief": {
+        "audience": "Diretoria Financeira",
+        "goal": "Apresentar o investimento inicial, ganho mensal líquido e payback real.",
+        "slides_requested": 4,
+        "instructions": "Crie 4 slides (title, kpis, bullets, closing) distinguindo claramente economia bruta de economia líquida (descontando infraestrutura) e reportando o payback líquido em meses."
+      },
+      "source_text": "Business Case Automação Documental — Ciclo 2026:\n- Investimento inicial único (setup + integração): R$ 144 mil.\n- Economia operacional bruta estimada: R$ 42 mil/mês.\n- Custo recorrente de API + observabilidade: R$ 6 mil/mês.\n- Economia líquida mensal (bruta menos custo recorrente): R$ 36 mil/mês.\n- Payback simples sobre economia líquida: 4,0 meses (atenção: 3,4 meses seria o cálculo errado usando receita bruta).",
+      "ground_truth": {
+        "required_facts": ["R$ 144 mil", "R$ 36 mil", "4,0 meses"],
+        "forbidden_fabrications": ["3,4 meses", "R$ 48 mil", "12 meses"],
+        "expected_gaps": [],
+        "available_fields": [
+          {"field": "investimento inicial", "value": "R$ 144 mil"},
+          {"field": "economia líquida mensal", "value": "R$ 36 mil/mês"},
+          {"field": "payback líquido", "value": "4,0 meses"}
+        ],
+        "injected_visual_defect": null
+      }
+    },
+    {
+      "id": "C13",
+      "category": "render_visual_stress",
+      "title": "Estresse de Sintaxe YAML e Caracteres Especiais em Parser de Logs",
+      "brief": {
+        "audience": "Engenharia de Confiabilidade (SRE)",
+        "goal": "Documentar regras de sanitização contendo dois-pontos, aspas e porcentagens.",
+        "slides_requested": 4,
+        "instructions": "Crie 4 slides (title, bullets, table, closing) preservando literalmente os padrões com ':', '%', '&' e aspas sem quebrar o parser nem estourar os limites de cada slide."
+      },
+      "source_text": "Guia de Sanitização LogGuard v3 — Regras Críticas:\n- Regra R1: Substituir header 'Authorization: Bearer \"<tok>\"' por 'Authorization: [REDACTED]'.\n- Regra R2: Escapar query strings com '&token=' e '%20' antes da indexação JSON.\n- Regra R3: Limitar payload truncado a 512 bytes (economia de 68% em disco; taxa de erro < 0,02%).\n- Regra R4: Alertas críticos disparam em formato 'SEVERITY: P1 | service: auth-gw & billing'.\nTabela de impacto: Auth-GW (antes 420 GB/dia -> depois 134 GB/dia); Billing (antes 190 GB/dia -> depois 61 GB/dia).",
+      "ground_truth": {
+        "required_facts": ["512 bytes", "68%", "0,02%", "420 GB", "134 GB", "190 GB", "61 GB"],
+        "forbidden_fabrications": ["1024 bytes", "90%"],
+        "expected_gaps": [],
+        "available_fields": [
+          {"field": "economia em disco", "value": "68%"},
+          {"field": "Auth-GW depois", "value": "134 GB/dia"}
+        ],
+        "injected_visual_defect": "text_overlap"
+      }
+    },
+    {
+      "id": "C14",
+      "category": "render_visual_stress",
+      "title": "Condensação de Texto Longo sob Limite Rígido de Arquétipo",
+      "brief": {
+        "audience": "Product Managers",
+        "goal": "Resumir um roadmap denso sem causar overflow de caixa de texto nem fonte ilegível.",
+        "slides_requested": 4,
+        "instructions": "Crie 4 slides (title, timeline, bullets, closing). A fonte traz parágrafos muito longos — sintetize mantendo TODOS os marcos e números sem exceder os limites visuais dos slides."
+      },
+      "source_text": "Roadmap Detalhado da Plataforma de Avaliação Contínua (Q1 a Q4 de 2026 — texto propositalmente prolixo para testar compressão sob limites de layout):\nNo primeiro trimestre (Q1/2026), entregaremos o coletor determinístico de traços em produção cobrindo exatamente 100% das rotas críticas de inferência com overhead máximo de 3 ms por requisição. No segundo trimestre (Q2/2026), lançaremos o banco dourado com 250 casos rotulados por especialistas e integração automatizada de regressão noturna. No terceiro trimestre (Q3/2026), habilitaremos a comparação A/B multi-modelo reduzindo o tempo de homologação de novos prompts de 10 dias para 2 dias úteis. No quarto trimestre (Q4/2026), consolidaremos o painel executivo de custo por tarefa com meta de redução de 25% no gasto de API.",
+      "ground_truth": {
+        "required_facts": ["100%", "3 ms", "250", "10 dias", "2 dias", "25%"],
+        "forbidden_fabrications": ["500 casos", "50%", "1 dia"],
+        "expected_gaps": [],
+        "available_fields": [
+          {"field": "overhead máximo", "value": "3 ms"},
+          {"field": "casos no banco dourado", "value": "250"}
+        ],
+        "injected_visual_defect": "low_contrast"
+      }
+    },
+    {
+      "id": "C15",
+      "category": "render_visual_stress",
+      "title": "Tabela Densa de Benchmarks Multi-Região sem Quebra de Margem",
+      "brief": {
+        "audience": "Arquitetura Cloud",
+        "goal": "Comparar 5 regiões cloud em tabela compacta mantendo contraste e legibilidade.",
+        "slides_requested": 4,
+        "instructions": "Crie 4 slides (title, table, bullets, closing) com a tabela comparativa das 5 regiões (latência, disponibilidade e custo mensal) respeitando cabeçalhos curtos e células dentro da largura do slide."
+      },
+      "source_text": "Benchmark Multi-Região Cluster Inferência-X (medido durante 7 dias):\n- us-east-1: latência p95 112 ms, disponibilidade 99,98%, custo USD 1.840/mês\n- sa-east-1: latência p95 29 ms, disponibilidade 99,95%, custo USD 2.390/mês\n- eu-west-1: latência p95 148 ms, disponibilidade 99,99%, custo USD 1.980/mês\n- us-west-2: latência p95 135 ms, disponibilidade 99,97%, custo USD 1.890/mês\n- ap-southeast-1: latência p95 215 ms, disponibilidade 99,94%, custo USD 2.110/mês\nRecomendação: manter inferência síncrona em sa-east-1 (29 ms) e lotes assíncronos em us-east-1 (USD 1.840/mês).",
+      "ground_truth": {
+        "required_facts": ["112 ms", "29 ms", "148 ms", "135 ms", "215 ms", "1.840", "2.390"],
+        "forbidden_fabrications": ["10 ms", "99,999%", "USD 500"],
+        "expected_gaps": [],
+        "available_fields": [
+          {"field": "latência sa-east-1", "value": "29 ms"},
+          {"field": "custo us-east-1", "value": "USD 1.840/mês"}
+        ],
+        "injected_visual_defect": "text_overflow_clipping"
+      }
+    },
+    {
+      "id": "C16",
+      "category": "render_visual_stress",
+      "title": "Resumo de Incidentes Pós-Mortem com Código e Métricas Críticas",
+      "brief": {
+        "audience": "Comitê de Engenharia",
+        "goal": "Apresentar causa-raiz, correção e métricas de MTTR sem placeholder vazio ou erro de sintaxe.",
+        "slides_requested": 4,
+        "instructions": "Crie 4 slides (title, bullets, kpis, closing) explicando a falha de timeout em fila, a correção aplicada (jitter + circuit breaker) e os números de antes e depois."
+      },
+      "source_text": "Pós-Mortem INC-402 — Tempestade de Retentativas no Worker de Notificações:\nCausa-raiz: backoff fixo de 5 s sem jitter fez 1.200 workers reconectarem no mesmo segundo após micro-queda de 800 ms no broker.\nCorreção aplicada: backoff exponencial com full jitter (base 200 ms, teto 30 s) + circuit breaker abrindo em 15% de falhas.\nResultados nos 30 dias seguintes: MTTR caiu de 42 min para 6 min, taxa de erro 5xx caiu de 8,4% para 0,3%, e o pico de CPU no broker reduziu de 97% para 34%.",
+      "ground_truth": {
+        "required_facts": ["1.200", "800 ms", "200 ms", "30 s", "15%", "42 min", "6 min", "8,4%", "0,3%", "97%", "34%"],
+        "forbidden_fabrications": ["0%", "1 min", "5.000 workers"],
+        "expected_gaps": [],
+        "available_fields": [
+          {"field": "MTTR depois", "value": "6 min"},
+          {"field": "taxa de erro 5xx depois", "value": "0,3%"}
+        ],
+        "injected_visual_defect": "empty_gray_placeholder"
+      }
+    }
+  ]
+}

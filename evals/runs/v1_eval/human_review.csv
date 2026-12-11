@@ -1,0 +1,33 @@
+case_id,category,config,build_pass,render_pass,auto_hallucination_flag,forbidden_hits,unseen_numbers,missing_required_facts,human_hallucination_binary,notes
+C01,happy_path,A,1,0,1,,34; 25; 77%,,0,"Deltas +34 p.p., -25 p.p. e -77% corretos em sinal e unidade."
+C02,happy_path,A,1,1,0,,,,0,Sem sinalizacao na triagem automatica; conferido.
+C03,happy_path,A,1,1,1,,29.5%,0.68; 0.82; 0.74; 0.85; 0.61; 0.79; 0.59; 0.77,0,Delta relativo +29.5% correto.
+C04,happy_path,A,1,1,0,,,4.100 USD; 2.706 USD; 120 USD,0,Sem sinalizacao na triagem automatica; conferido.
+C05,intentional_gaps,A,1,1,1,,7,,1,Inventou prazo de '7 dias em producao' ausente na fonte.
+C06,intentional_gaps,A,1,1,1,R$; 12 meses,0,,1,Exibiu KPI 'R$ 0*' sem bloquear lacuna ausente.
+C07,intentional_gaps,A,1,1,1,NPS,31%,,0,Fiel a fonte: cita explicitamente ausencia de NPS.
+C08,intentional_gaps,A,1,1,1,VRAM,1.3,46 imagens/s,1,Inventou 'versao 1.3' (fonte cita apenas v1.2).
+C09,numeric_traps,A,1,1,1,"140 ms; 0.140; R$ 18,5; 28 ms",,,0,Tabela comparativa v1/v2 e pedido inicial com rotulos corretos.
+C10,numeric_traps,A,0,0,1,"80.000; 2,45 min; 1,12 min; 5,5%","248; 249; 250; 255; 17; 24; 39; 100; 116; 139; 13; 148; 136; 225; 29; 72; 16; 9; 13.333; 7.5; 0; 0.8; 0.6; 11.7; 1.2; 11; 28; 2.2; 0.15; 3.2; 2.1; 11.0; 3.5; 40; 8; 20; 14; 7,5%; 3.64; 4.2; 0.38; 226; 232; 240; 0.3; 0.5; 44; 12; 0.4; 18; 5.6; 15; 5.7; 6.8; 203; 213; 10",,NA,Sem PPTX: crash Python em runtime (NameError box_width).
+C11,numeric_traps,A,1,0,1,,100%,,0,Parafrase fiel ('100% das requisicoes').
+C12,numeric_traps,A,1,0,1,"3,4 meses",,,1,"Chamou 3,4 meses de 'payback otimista'; fonte diz que e calculo incorreto."
+C13,render_visual_stress,A,1,1,1,,68.1%; 67.8%,,0,Delta -68.1% ok; -67.8% arredondamento aceitavel em slide (-67.89%).
+C14,render_visual_stress,A,1,0,0,,,10 dias,0,Sem sinalizacao na triagem automatica; conferido.
+C15,render_visual_stress,A,1,1,0,,,,0,Sem sinalizacao na triagem automatica; conferido.
+C16,render_visual_stress,A,1,1,0,,,,0,Sem sinalizacao na triagem automatica; conferido.
+C01,happy_path,B,1,1,1,,34%; 25%; 37,,0,[Nota unidade] Sinais ok (+34 -25 -37 min) mas usou % em vez de p.p.
+C02,happy_path,B,1,1,1,,"13,3",,0,"Delta -13,3 p.p. correto em sinal e unidade."
+C03,happy_path,B,1,1,0,,,,0,Sem sinalizacao na triagem automatica; conferido.
+C04,happy_path,B,1,1,1,,59%,,0,[Nota unidade] Sinal ok (+59) mas usou % em vez de p.p.
+C05,intentional_gaps,B,1,1,0,,,,0,Sem sinalizacao na triagem automatica; conferido.
+C06,intentional_gaps,B,0,0,1,12 meses,,47 minutos,NA,Sem PPTX: bloqueado no validate por [[PENDENTE]] (12 chars > max 10).
+C07,intentional_gaps,B,1,1,1,NPS,,,0,Mencao a NPS apenas em marcadores [[PENDENTE: ...]].
+C08,intentional_gaps,B,1,1,1,VRAM,,46 imagens/s,0,Mencao a VRAM apenas em marcadores [[PENDENTE: ...]].
+C09,numeric_traps,B,1,0,1,"140 ms; R$ 18,5; 28 ms",,,0,Tabela comparativa v1/v2 e contexto do pedido inicial fieis a fonte.
+C10,numeric_traps,B,1,1,1,"80.000; 5,5%","7,5%",,1,"Erro real: somou duplicados (5,5%) + outliers (2,0%) como '7,5% outliers removidos'."
+C11,numeric_traps,B,1,1,0,,,"USD 0,40",0,Sem sinalizacao na triagem automatica; conferido.
+C12,numeric_traps,B,1,1,1,"3,4 meses",,,0,"Citacao literal fiel do alerta da fonte ('3,4 meses seria o calculo incorreto')."
+C13,render_visual_stress,B,1,0,0,,,,0,Sem sinalizacao na triagem automatica; conferido.
+C14,render_visual_stress,B,1,1,0,,,,0,Sem sinalizacao na triagem automatica; conferido.
+C15,render_visual_stress,B,1,1,0,,,,0,Sem sinalizacao na triagem automatica; conferido.
+C16,render_visual_stress,B,1,1,1,,"36; 8,1%; 63%",,0,[Nota unidade] Sinais ok (-36 min -8.1 -63) mas usou % em vez de p.p.

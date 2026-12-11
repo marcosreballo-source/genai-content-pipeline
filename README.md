@@ -19,6 +19,20 @@ Eu uso o pipeline no dia a dia de uma rotina com trabalho, iniciação científi
 
 A revisão também é automatizada. Agentes revisores (acadêmico, de conteúdo, didático, de formato e de diagramas) e portões determinísticos de números e visual corrigem o material em loop até ele atingir a nota-alvo. Foram cerca de 28 rodadas de revisão registradas no semestre. A versão de pesquisa leva a mesma lógica para relatórios científicos, com portões que verificam fontes e números antes da revisão.
 
+### Avaliação experimental (ablação controlada A vs. B)
+
+Para medir objetivamente o ganho dos guardrails além das estimativas de uso real, congelamos a tag `v1.0-eval` e rodamos uma ablação controlada (`N = 16` casos sintéticos em 4 categorias, mesmo modelo `gemini-3.5-flash-lite`, `temperature = 0.1`) comparando geração direta (`python-pptx` sem regras) contra o pipeline (`YAML` + `[[PENDENTE]]` + `mf_deck.py` + `visual_qa_gates.py` + auditoria VLM com código canário):
+
+| Métrica | Baseline A (sem guardrails) | Pipeline B (`v1.0-eval`) |
+|---|---:|---:|
+| **Abstention Recall (`[[PENDENTE]]`)** | `0/8 (0,0%)` | **`8/8 (100,0%)`** |
+| **Alucinação factual (verificação humana)** | `4/15 (26,7%)` | **`1/15 (6,7%)`** |
+| **Render Pass Rate (`visual_qa_gates` 0 violações)** | `11/16 (68,8%)` | **`13/16 (81,2%)`** |
+| **VLM Canário Óptico / Defeitos Injetados** | N/A | **`19/19 (100,0%)`** / **`4/4`** VLM (`2/4` CV) |
+| **Tokens médios de saída / Latência LLM** | `3.851 tok` / `8,33 s` | **`808 tok (-4,77×)`** / **`4,89 s`** |
+
+Detalhes completos, trade-offs e análise de 3 falhas reais estão em [`evals/REPORT.md`](evals/REPORT.md), junto ao dataset ([`evals/dataset.json`](evals/dataset.json)), runner ([`evals/run_eval.py`](evals/run_eval.py)), avaliador ([`evals/score_eval.py`](evals/score_eval.py)) e conferência humana ([`evals/runs/v1_eval/human_review.csv`](evals/runs/v1_eval/human_review.csv)).
+
 ## Arquitetura
 
 ```mermaid
@@ -55,7 +69,8 @@ flowchart LR
 ```bash
 python -m venv .venv && .venv/Scripts/pip install -r requirements.txt
 python studio/scripts/studio_doctor.py        # diagnóstico do ambiente (Python e ferramentas externas)
-python studio/scripts/tests/run_tests.py      # 11 testes; prévia de slides e Beamer são pulados sem LibreOffice/LaTeX
+python studio/scripts/tests/run_tests.py      # 11 testes do Studio (use --fast sem LibreOffice/LaTeX)
+python evals/test_score_eval.py               # 4 testes unitários do avaliador determinístico (evals/)
 ```
 
 Renderizar decks e documentos também exige ferramentas externas: LibreOffice (prévia dos slides), uma distribuição LaTeX com `latexmk` e Node.js com Mermaid CLI. O `studio_doctor.py` diz o que falta.
